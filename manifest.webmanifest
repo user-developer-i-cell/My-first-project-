@@ -1,0 +1,19 @@
+{
+  "name": "SlideQuest — Number Puzzle",
+  "short_name": "SlideQuest",
+  "description": "A fun number sliding puzzle with daily challenges and rewards.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
