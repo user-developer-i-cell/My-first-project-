@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="description" content="Play SlideQuest, a free number sliding puzzle with daily challenges and rewards.">
 <title>SlideQuest — Number Puzzle</title>
 <style>
 :root{color-scheme:dark;--bg:#101827;--panel:#1b2940;--tile:#304563;--accent:#7ee3c4;--gold:#ffd166;--muted:#aab8cc}
@@ -26,4 +29,5 @@ function finish(){stop();if(!best[n]||moves<best[n]){best[n]=moves;localStorage.
 function move(i){let z=a.indexOf(0);if(!adj(z).includes(i))return;clock();[a[z],a[i]]=[a[i],a[z]];moves++;draw();if(won())finish()}
 function start(d=false){stop();n=d?3:Number($('size').value);a=goal();let prev=-1;for(let k=0;k<n*n*30;k++){let z=a.indexOf(0),opts=adj(z).filter(x=>x!==prev),j=opts[Math.floor(Math.random()*opts.length)];[a[z],a[j]]=[a[j],a[z]];prev=z}moves=0;secs=0;$('message').className='note';$('message').textContent=d?'Daily challenge: solve this 3×3 puzzle!':'Tap a tile beside the empty space to slide it.';draw()}
 $('new').onclick=()=>start();$('size').onchange=()=>start();$('daily').onclick=()=>start(true);$('goal').onclick=()=>$('message').textContent='Goal: 1, 2, 3 … '+(n*n-1)+', then the empty space.';document.onkeydown=e=>{let z=a.indexOf(0),i=-1;if(e.key==='ArrowUp')i=z+n;if(e.key==='ArrowDown')i=z-n;if(e.key==='ArrowLeft'&&z%n<n-1)i=z+1;if(e.key==='ArrowRight'&&z%n>0)i=z-1;if(i>=0&&i<a.length){e.preventDefault();move(i)}};start()})();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script></body></html>
